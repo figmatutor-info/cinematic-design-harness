@@ -1,390 +1,380 @@
 # Cinematic Design Harness
 
-**Public beta 0.1.0-beta · engine 2.0.0** · [한국어](README.ko.md)
+**공개 베타 0.1.0-beta · 엔진 2.0.0** · [English](README.en.md)
 
-Describe a presentation in plain words and Claude builds it as a **cinematic, interactive piece**: real-time 3D scenes,
-moving typography, camera moves, transitions and sound, all in **one HTML file** that opens in a browser. You do not
-need to code or know how the harness works inside.
+만들고 싶은 프레젠테이션을 말로 설명하면 Claude가 **시네마틱 인터랙티브 작품**으로 만들어 줍니다. 실시간 3D 장면,
+움직이는 타이포그래피, 카메라 연출, 트랜지션, 사운드가 **HTML 파일 하나**에 담겨 브라우저에서 바로 열립니다.
+코딩을 하거나 하네스의 내부 구조를 알 필요는 없습니다.
 
-![Hero frames from the "From Ink to Intelligence" look development](docs/demo/hero_grid.jpg)
+![From Ink to Intelligence 룩 개발 히어로 프레임](docs/demo/hero_grid.jpg)
 
-*Frames rendered by the engine for a demo made with this harness ([about the demo](docs/demo/README.md)).*
+*이 하네스로 만든 데모의 엔진 렌더 프레임([데모 설명](docs/demo/README.md)).*
 
-## Contents
+## 목차
 
-1. [What it makes](#1-what-it-makes)
-2. [Get started](#2-get-started)
-3. [Write your request: three levels](#3-write-your-request-three-levels)
-4. [Production modes](#4-production-modes)
-5. [What you receive](#5-what-you-receive)
-6. [Demo](#6-demo)
-7. [Questions](#7-questions)
-8. [For developers](#8-for-developers)
-9. [Status, limitations, feedback](#9-status-limitations-feedback)
-10. [Reference](#10-reference) · [License](#license)
+1. [무엇을 만들어 주나](#1-무엇을-만들어-주나)
+2. [시작하기](#2-시작하기)
+3. [요청 작성하기: 세 가지 레벨](#3-요청-작성하기-세-가지-레벨)
+4. [제작 모드](#4-제작-모드)
+5. [받게 되는 결과물](#5-받게-되는-결과물)
+6. [데모](#6-데모)
+7. [자주 묻는 질문](#7-자주-묻는-질문)
+8. [개발자용 정보](#8-개발자용-정보)
+9. [상태·제한 사항·피드백](#9-상태제한-사항피드백)
+10. [레퍼런스](#10-레퍼런스) · [라이선스](#라이선스)
 
-## 1. What it makes
+## 1. 무엇을 만들어 주나
 
-- **One HTML file.** Double-click it and it plays in a modern browser, offline, with nothing to install. It can also run
-  inside Claude as an Artifact.
-- **Real-time and interactive.** Press → / Space or click to move forward, ← to go back (scenes play in reverse), A to
-  autoplay, M for sound.
-- **Video and stills too.** The same file can be exported to MP4 (16:9 or 9:16) and to high-resolution images.
-- **Built with a method, not a template.** Every piece gets its own concept, look and storyboard.
+- **HTML 파일 하나.** 더블클릭하면 최신 브라우저에서 바로 재생됩니다. 인터넷 연결이나 설치가 필요 없고, Claude 안에서
+  아티팩트로도 실행됩니다.
+- **실시간·인터랙티브.** → / Space 또는 클릭으로 다음, ←로 이전(장면이 거꾸로 재생), A로 자동 재생, M으로 사운드를 켭니다.
+- **영상과 이미지도.** 같은 파일을 MP4(16:9 또는 9:16)와 고해상도 이미지로 내보낼 수 있습니다.
+- **템플릿이 아니라 방법론으로.** 작품마다 콘셉트, 룩, 스토리보드를 새로 만듭니다.
 
-**What Claude does for you automatically.** You never need to write any of this in your request; it is built into the
-Skill:
+**Claude가 자동으로 하는 일.** 아래 내용은 Skill에 들어 있어서 요청에 따로 적을 필요가 없습니다.
 
-- follows the harness's internal production process and design method (playbook) and its engine documentation
-- builds on the frozen engine (Runtime V2) and never rewrites it; uses the ready-made kits for charts, interfaces,
-  icons, typography, camera and sound
-- proposes creative directions and a storyboard before building anything
-- renders key frames with the real engine and improves the look from those images
-- runs automatic checks (technical, visual, audio) and at least two rounds of refinement
-- exports video or images when you ask, and delivers an interactive preview plus the standalone HTML file
+- 하네스의 내부 제작 프로세스와 디자인 방법론(플레이북), 엔진 문서를 따릅니다.
+- 동결된 엔진(Runtime V2) 위에서만 작업하고 엔진을 다시 만들지 않습니다. 차트, 인터페이스, 아이콘, 타이포그래피,
+  카메라, 사운드는 준비된 키트를 씁니다.
+- 만들기 전에 크리에이티브 디렉션과 스토리보드를 먼저 제안합니다.
+- 실제 엔진으로 핵심 프레임을 렌더링하고, 그 이미지를 보면서 룩을 다듬습니다.
+- 기술·시각·오디오 자동 검사를 돌리고 최소 두 번의 개선 패스를 거칩니다.
+- 요청하면 영상과 이미지를 내보내고, 인터랙티브 미리보기와 독립 HTML 파일을 함께 줍니다.
 
-It also aims at a default quality bar, chosen to fit your topic: a strong hook in the first 3 seconds, an original
-visual metaphor, kinetic typography, cinematic camera and transitions, changes of space, scale and material, an
-unexpected visual reversal, a high graphic-design finish, and never a static slideshow.
+기본 품질 기준도 주제에 맞게 골라 적용합니다. 첫 3초의 강력한 시각적 후킹, 독창적인 시각적 메타포, 키네틱
+타이포그래피, 영화적인 카메라와 트랜지션, 공간·스케일·재질의 변화, 예상하지 못한 시각적 반전, 높은 수준의 그래픽
+디자인 완성도, 그리고 정적인 슬라이드쇼는 만들지 않는다는 원칙입니다.
 
-## 2. Get started
+## 2. 시작하기
 
-### Option A — Install the Claude Skill (recommended)
+### 방법 A — Claude Skill 설치 (권장)
 
-**claude.ai or the Claude desktop app**
+**claude.ai 또는 Claude 데스크톱 앱**
 
-1. Download `cinematic-design-harness-skill-v0.1.0-beta.zip` from [Releases](https://github.com/figmatutor-info/cinematic-design-harness/releases). Do not unzip it.
-2. Settings → Capabilities: turn on **code execution** (file creation). The Skill needs it.
-3. Customize → Skills → **+** → Upload a skill → choose the ZIP, then switch the skill on.
-4. Open a new chat and type a request (examples below). That is all.
+1. [Releases](https://github.com/figmatutor-info/cinematic-design-harness/releases)에서 `cinematic-design-harness-skill-v0.1.0-beta.zip`을 받습니다. 압축은 풀지 않습니다.
+2. 사용자 지정(Customize) → 스킬(Skills) → **+** → 스킬 업로드에서 ZIP을 고르고 스킬을 켭니다.
+3. 새 대화를 열고 요청을 입력합니다(아래 예시). 이것으로 끝입니다.
 
 **Claude Code**
 
 ```bash
 mkdir -p ~/.claude/skills
 unzip cinematic-design-harness-skill-v0.1.0-beta.zip -d ~/.claude/skills/
-# or: git clone https://github.com/figmatutor-info/cinematic-design-harness.git ~/.claude/skills/cinematic-design-harness
+# 또는: git clone https://github.com/figmatutor-info/cinematic-design-harness.git ~/.claude/skills/cinematic-design-harness
 ```
 
-### Option B — Attach the standalone ZIP (no install)
+### 방법 B — Standalone ZIP 첨부 (설치 없이)
 
-1. Download `cinematic-harness-v2-standalone-v0.1.0-beta.zip` from Releases.
-2. Open a chat with code execution turned on and attach the ZIP.
-3. Start with one line, then add your request:
+1. Releases에서 `cinematic-harness-v2-standalone-v0.1.0-beta.zip`을 받습니다.
+2. 코드 실행이 켜진 대화를 열고 ZIP을 첨부합니다.
+3. 첫 줄만 붙이고 요청을 이어서 씁니다.
 
 ```
-Use the attached Cinematic Harness ZIP and follow its START_HERE_V2.md.
-<your request: one sentence, a brief, or an art direction>
+첨부한 Cinematic Harness ZIP의 START_HERE_V2.md를 따라 제작해 줘.
+<요청: 한 문장, 브리프, 또는 아트 디렉션>
 ```
 
-Both options produce the same results. Option A needs no first line and works in every new chat; Option B needs the ZIP
-attached each time.
+두 방법의 결과물은 같습니다. 방법 A는 첫 줄 없이 어느 대화에서나 바로 쓸 수 있고, 방법 B는 매번 ZIP을 첨부해야 합니다.
 
-More detail: [install guide (Korean)](docs/guide/INSTALL.ko.md).
+자세한 안내: [설치 가이드](docs/guide/INSTALL.ko.md)
 
-## 3. Write your request: three levels
+## 3. 요청 작성하기: 세 가지 레벨
 
-Pick the level that matches how much you want to decide yourself. Every example below is a code block: copy it, then
-replace the parts in angle brackets.
+직접 정하고 싶은 범위에 맞는 레벨을 고르세요. 아래 예시는 모두 코드 블록이라 그대로 복사한 뒤 꺾쇠 괄호 부분만
+바꿔 쓰면 됩니다.
 
-| Level | You write | Claude decides | Freedom for Claude | Your control | Good for |
+| 레벨 | 내가 쓰는 것 | Claude가 정하는 것 | Claude의 자유도 | 나의 제어 범위 | 이럴 때 |
 |---|---|---|---|---|---|
-| 1 · One sentence | a topic, maybe a length | concept, metaphor, look, structure, length if missing | highest | lowest | exploring, a quick first version |
-| 2 · Project brief (recommended) | topic, content, audience, language, length, ratio, style, deliverables | concept, metaphor, storyboard, look, within your brief | high | medium | most projects |
-| 3 · Art direction | the brief plus message, metaphor, storyboard, colours, type, materials, light, camera, motion, sound, references, interaction | only what you leave blank; it flags conflicts instead of overriding you | low | highest | when you already have a clear vision or a brand to follow |
+| 1 · 한 문장 | 주제(와 길이) | 콘셉트, 메타포, 룩, 구성, 빠진 길이 | 가장 높음 | 가장 낮음 | 탐색, 빠른 초안 |
+| 2 · 프로젝트 브리프 (권장) | 주제, 내용, 대상, 언어, 길이, 비율, 스타일, 산출물 | 브리프 안에서 콘셉트, 메타포, 스토리보드, 룩 | 높음 | 중간 | 대부분의 프로젝트 |
+| 3 · 아트 디렉션 | 브리프 + 메시지, 메타포, 스토리보드, 색, 서체, 재질, 조명, 카메라, 모션, 사운드, 레퍼런스, 인터랙션 | 비워 둔 항목만. 지정한 내용과 충돌하면 덮어쓰지 않고 먼저 알려 줌 | 낮음 | 가장 높음 | 명확한 비전이나 따라야 할 브랜드가 있을 때 |
 
-**Design requirements are optional.** They let you steer the result more precisely. Leave them out and the built-in
-quality bar still applies.
+**디자인 요구사항은 선택 항목입니다.** 결과물을 더 구체적으로 제어하고 싶을 때 쓰는 칸입니다. 비워 두어도 Skill에
+내장된 기본 품질 기준이 적용됩니다.
 
-> Examples marked "prompt example" show what to type. They have not been produced as finished pieces. Verified results
-> are in the [Demo](#6-demo) section.
+> "프롬프트 예시"로 표시한 것은 입력 방법을 보여 주는 예시이며, 아직 완성 작품으로 제작하지 않았습니다. 실제로 검증한
+> 결과물은 [데모](#6-데모)에 있습니다.
 
-### LEVEL 1 — One sentence
+### LEVEL 1 — 간단한 자연어 요청
 
-No knowledge of the harness needed. *Prompt example:*
-
-```
-Make a 30-second cinematic interactive presentation that shows the change of scale, from the microscopic world to the vastness of the universe.
-```
-
-Claude writes the brief itself, tells you what it assumed (audience, language, ratio), and shows three directions.
-
-### LEVEL 2 — Project brief (recommended)
-
-**Blank template — copy and fill in:**
+하네스에 대한 사전 지식 없이 한 문장으로 시작합니다. *프롬프트 예시:*
 
 ```
-Make a cinematic interactive presentation.
+미시 세계부터 거대한 우주까지 스케일의 변화를 보여주는 30초짜리 시네마틱 인터랙티브 프레젠테이션을 만들어 줘.
+```
 
-Project brief
-- Topic:
-- Content:
-- Audience:
-- Language:
-- Length:
-- Aspect ratio:
-- Style:
-- Deliverables:
+Claude가 브리프를 직접 쓰고, 가정한 내용(대상, 언어, 비율)을 알려 준 뒤 방향 3안을 보여 줍니다.
 
-Design requirements (optional)
+### LEVEL 2 — 프로젝트 브리프 기반 제작 (권장)
+
+**복사용 빈 템플릿:**
+
+```
+시네마틱 인터랙티브 프레젠테이션을 제작해 줘.
+
+프로젝트 브리프
+- 주제:
+- 내용:
+- 대상:
+- 언어:
+- 길이:
+- 화면 비율:
+- 스타일:
+- 산출물:
+
+디자인 요구사항 (선택)
 -
 -
 -
 
-Process
-- Propose the creative direction first, and move to the next production stage after I approve it.
+제작 방식
+- 먼저 크리에이티브 디렉션을 제안하고, 내 승인 후 다음 제작 단계로 진행해 줘.
 ```
 
-**Filled example — The Scale of Everything** *(prompt example):*
+**실제 작성 예시 — The Scale of Everything** *(프롬프트 예시):*
 
 ```
-Make a cinematic interactive presentation.
+시네마틱 인터랙티브 프레젠테이션을 제작해 줘.
 
-Project brief
-- Topic: The Scale of Everything
-- Content: The change of scale, from the microscopic world to the vast universe
-- Audience: Product designers
-- Language: English
-- Length: 30 seconds
-- Aspect ratio: 16:9
-- Style: Experimental graphic design and cinematic 3D motion
-- Deliverables: Interactive HTML presentation, MP4
+프로젝트 브리프
+- 주제: The Scale of Everything
+- 내용: 미시 세계부터 거대한 우주까지, 스케일의 변화
+- 대상: 프로덕트 디자이너
+- 언어: 영어
+- 길이: 30초
+- 화면 비율: 16:9
+- 스타일: 실험적인 그래픽 디자인과 시네마틱 3D 모션
+- 산출물: 인터랙티브 HTML 프레젠테이션, MP4
 
-Design requirements
-- A strong visual hook in the first 3 seconds
-- An original visual metaphor
-- Dramatic changes of scale and space
-- Kinetic typography
-- An unexpected visual reversal
-- Cinematic camera work and transitions
-- A high level of graphic-design finish
+디자인 요구사항
+- 첫 3초의 강력한 시각적 후킹
+- 독창적인 시각적 메타포
+- 극적인 스케일과 공간의 변화
+- 키네틱 타이포그래피
+- 예상하지 못한 시각적 반전
+- 영화적인 카메라 연출 및 트랜지션
+- 높은 수준의 그래픽 디자인 완성도
 
-Make real-time, interactive cinematic content that the viewer controls, not a PowerPoint or a static slideshow.
-Plan the concept and staging independently, using the harness's design method.
-Propose the creative direction first in English, and move to the next production stage after I approve it.
+일반적인 PPT나 정적인 슬라이드쇼가 아닌, 실시간으로 렌더링되고 사용자가 직접 조작할 수 있는 시네마틱 인터랙티브 콘텐츠를 제작해 줘.
+구체적인 콘셉트와 연출은 하네스의 디자인 방법론을 활용해 독립적으로 기획해 줘.
+먼저 크리에이티브 디렉션을 한국어로 제안하고, 내 승인 후 다음 제작 단계로 진행해 줘.
 ```
 
-The design requirements here repeat items of the built-in bar to show how to emphasise them; you can write your own or
-leave the section out.
+이 예시의 디자인 요구사항은 기본 품질 기준 중 강조하고 싶은 항목을 적은 것입니다. 원하는 내용으로 바꾸거나 통째로
+빼도 됩니다.
 
-### LEVEL 3 — Expert art direction
+### LEVEL 3 — 전문가용 상세 아트 디렉션
 
-**Blank template — copy and fill in (leave any line empty to let Claude decide it):**
+**복사용 빈 템플릿 (비워 둔 줄은 Claude가 정합니다):**
 
 ```
-Make a cinematic interactive presentation.
+시네마틱 인터랙티브 프레젠테이션을 제작해 줘.
 
-Project brief
-- Topic:
-- Content:
-- Audience:
-- Language:
-- Length:
-- Aspect ratio:
-- Style:
-- Deliverables:
+프로젝트 브리프
+- 주제:
+- 내용:
+- 대상:
+- 언어:
+- 길이:
+- 화면 비율:
+- 스타일:
+- 산출물:
 
-Art direction
-- Core message:
-- Visual metaphor:
-- Storyboard (per scene: time, what we see, on-screen text):
+아트 디렉션
+- 핵심 메시지:
+- 시각적 메타포:
+- 장면별 스토리보드 (장면마다 시간, 보이는 것, 화면 텍스트):
   1.
   2.
   3.
-- Color palette:
-- Typography:
-- Objects and materials:
-- Lighting:
-- Camera framing and movement:
-- Motion and transitions:
-- Sound:
-- References (qualities to take, not to copy):
-- Interaction:
+- 컬러 팔레트:
+- 타이포그래피:
+- 오브젝트 및 재질:
+- 조명:
+- 카메라 구도 및 움직임:
+- 모션 및 트랜지션:
+- 사운드:
+- 레퍼런스 (가져올 특성, 복제 금지):
+- 인터랙션 방식:
 
-Process
-- Check this art direction for conflicts first, then show me look-development frames before the full build.
+제작 방식
+- 먼저 이 아트 디렉션에 충돌하는 부분이 있는지 확인하고, 전체 구현 전에 룩 개발 프레임을 보여 줘.
 ```
 
-**Filled example — The Scale of Everything, directed** *(prompt example):*
+**실제 작성 예시 — The Scale of Everything (상세 연출)** *(프롬프트 예시):*
 
 ```
-Make a cinematic interactive presentation.
+시네마틱 인터랙티브 프레젠테이션을 제작해 줘.
 
-Project brief
-- Topic: The Scale of Everything
-- Content: The change of scale, from the microscopic world to the vast universe
-- Audience: Product designers
-- Language: English
-- Length: 30 seconds
-- Aspect ratio: 16:9
-- Style: Experimental graphic design and cinematic 3D motion
-- Deliverables: Interactive HTML presentation, MP4
+프로젝트 브리프
+- 주제: The Scale of Everything
+- 내용: 미시 세계부터 거대한 우주까지, 스케일의 변화
+- 대상: 프로덕트 디자이너
+- 언어: 영어
+- 길이: 30초
+- 화면 비율: 16:9
+- 스타일: 실험적인 그래픽 디자인과 시네마틱 3D 모션
+- 산출물: 인터랙티브 HTML 프레젠테이션, MP4
 
-Art direction
-- Core message: Every design decision is made at a scale. Change the scale and the problem changes.
-- Visual metaphor: A single pixel is the doorway. The camera dives into it, then pulls back through every scale to a galaxy, which turns out to be pixels again.
-- Storyboard:
-  1. 0-3 s, Hook: black; one white pixel pulses at the centre, labelled "1 px". The camera rushes in and the pixel splits into three RGB subpixel bars that fill the frame.
-  2. 3-9 s, Micro: through the green subpixel into a lattice of silicon atoms; a scale counter runs from 10^-6 m to 10^-10 m; the word SMALL is assembled atom by atom.
-  3. 9-17 s, The long pull-back: one continuous dolly out, atoms to chip to phone screen to hand to desk to a city grid at dusk; the counter climbs to 10^4 m; every power of ten changes material (glass, aluminium, wood, concrete).
-  4. 17-25 s, Macro: city lights become the night side of a planet, then orbits drawn as hairlines, then a galaxy of particles; the word LARGE grows past the edges of the frame.
-  5. 25-30 s, Reversal: the galaxy's particles snap into a perfect pixel grid; the universe was on a screen all along. End line: "Every design decision has a scale."
-- Color palette: deep space #05060A (background), signal white #F2F1EC (type and the pixel), subpixel red #FF3B30, green #34C759, blue #0A84FF (scenes 1 and 5 only), city amber #FFB547 (scene 3 only), hairline grey #8A8F98 (labels, orbits)
-- Typography: Inter ExtraBold for SMALL and LARGE, Inter Light for captions, IBM Plex Mono for labels and the scale counter
-- Objects and materials: pixel as an emissive square; subpixels as glowing glass bars; atoms as soft specular spheres; phone in brushed aluminium and glass; city as blocks with lit windows; planet with procedural night lights; galaxy as a particle field
-- Lighting: one cool key light in the micro world; only practical light in the middle (screen glow, windows); no lights in space, only glowing objects
-- Camera framing and movement: one continuous log-scale dolly as the spine of the piece, always on the centre axis; narrow lens in the micro world, wide in space; a slight roll only in scene 4
-- Motion and transitions: no cuts except one pixel-matched portal at 25 s (galaxy to pixel grid); the counter ticks continuously; ease out longer than in
-- Sound: a low drone that rises in pitch with the scale; a soft tick on each power of ten, in the drone's key; half a second of silence before the reversal, then one chime
-- References: Powers of Ten (Charles and Ray Eames, 1977) for the continuous zoom by a constant factor; Swiss typographic posters for the strict grid and mono labels. Do not copy their shots or layouts.
-- Interaction: right arrow, Space or click moves to the next scene; left arrow plays the zoom backwards; A autoplays all 30 seconds; the pointer tilts the camera slightly
+아트 디렉션
+- 핵심 메시지: 모든 디자인 결정은 어떤 스케일에서 내려진다. 스케일이 바뀌면 문제도 바뀐다.
+- 시각적 메타포: 픽셀 하나가 입구다. 카메라가 그 안으로 들어갔다가 모든 스케일을 지나 은하까지 물러나는데, 그 은하가 다시 픽셀이다.
+- 장면별 스토리보드:
+  1. 0-3초, 후킹: 검은 화면 중앙에 흰 픽셀 하나가 맥박처럼 깜빡이고 "1 px" 라벨이 붙는다. 카메라가 돌진하면 픽셀이 화면을 채우는 RGB 서브픽셀 막대 세 개로 갈라진다.
+  2. 3-9초, 미시: 초록 서브픽셀을 통과해 실리콘 원자 격자로 들어간다. 스케일 카운터가 10^-6 m에서 10^-10 m로 흐르고, SMALL이라는 단어가 원자 하나하나로 조립된다.
+  3. 9-17초, 긴 후퇴: 원자, 칩, 휴대폰 화면, 손, 책상, 해 질 녘 도시 격자로 이어지는 하나의 연속 달리 아웃. 카운터는 10^4 m까지 오르고 10의 거듭제곱마다 재질이 바뀐다(유리, 알루미늄, 나무, 콘크리트).
+  4. 17-25초, 거시: 도시 불빛이 행성의 밤면이 되고, 헤어라인으로 그린 궤도가 되고, 입자로 된 은하가 된다. LARGE라는 단어가 화면 밖까지 커진다.
+  5. 25-30초, 반전: 은하의 입자들이 완벽한 픽셀 격자로 딸깍 정렬된다. 우주는 처음부터 화면 위에 있었다. 마지막 문장: "Every design decision has a scale."
+- 컬러 팔레트: 딥 스페이스 #05060A(배경), 시그널 화이트 #F2F1EC(텍스트와 픽셀), 서브픽셀 레드 #FF3B30·그린 #34C759·블루 #0A84FF(1·5번 장면만), 시티 앰버 #FFB547(3번 장면만), 헤어라인 그레이 #8A8F98(라벨, 궤도)
+- 타이포그래피: SMALL·LARGE는 Inter ExtraBold, 캡션은 Inter Light, 라벨과 스케일 카운터는 IBM Plex Mono
+- 오브젝트 및 재질: 발광하는 사각형 픽셀, 빛나는 유리 막대 서브픽셀, 부드러운 반사의 원자 구체, 브러시드 알루미늄과 유리의 휴대폰, 창문이 켜진 블록 도시, 절차적으로 만든 밤 불빛의 행성, 입자 필드 은하
+- 조명: 미시 세계는 차가운 키 라이트 하나, 중간 구간은 실제 광원만(화면 빛, 창문), 우주에는 조명 없이 스스로 빛나는 물체만
+- 카메라 구도 및 움직임: 작품 전체를 관통하는 하나의 로그 스케일 달리, 항상 중심축 위. 미시 세계는 좁은 화각, 우주는 넓은 화각. 4번 장면에서만 약한 롤
+- 모션 및 트랜지션: 25초의 픽셀 매칭 포털(은하 → 픽셀 격자) 하나 외에는 컷 없음. 카운터는 계속 흐르고, 감속을 가속보다 길게
+- 사운드: 스케일에 따라 음높이가 올라가는 낮은 드론, 10의 거듭제곱마다 드론과 같은 키의 부드러운 틱, 반전 직전 0.5초 정적 뒤 차임 한 번
+- 레퍼런스: Powers of Ten(Charles & Ray Eames, 1977)에서는 일정한 배율의 연속 줌, 스위스 타이포그래피 포스터에서는 엄격한 그리드와 모노 라벨만 가져온다. 장면이나 레이아웃은 복제하지 않는다.
+- 인터랙션 방식: →·Space·클릭으로 다음 장면, ←로 줌이 거꾸로 재생, A로 30초 자동 재생, 포인터 위치에 따라 카메라가 살짝 기울어짐
 
-Process
-- Check this art direction for conflicts with the engine first, then show me look-development frames for scenes 1, 3 and 5 before the full build.
+제작 방식
+- 먼저 이 아트 디렉션이 엔진과 충돌하는 부분이 있는지 확인하고, 전체 구현 전에 1·3·5번 장면의 룩 개발 프레임을 보여 줘.
 ```
 
-## 4. Production modes
+## 4. 제작 모드
 
-| Mode | What happens | How to ask |
+| 모드 | 진행 방식 | 요청 방법 |
 |---|---|---|
-| **Staged approval** (default) | Claude stops twice for your decision: after the three creative directions, and after the look-development frames. | nothing special, or say "wait for my approval" |
-| **One-stop** | Claude goes from brief to finished piece without stopping, chooses the direction itself and logs why. | "without stopping for approval", "end to end" |
-| **Revise an existing result** | Claude changes only what you ask and redoes only the work that change needs. | describe the change; in a new chat, attach the checkpoint ZIP or the HTML |
+| **단계별 승인 제작** (기본값) | 방향 3안을 보여 준 뒤, 룩 개발 프레임을 보여 준 뒤, 두 번 멈춰서 결정을 기다립니다. | 따로 말하지 않아도 됨. "내 승인을 받고 진행해 줘"라고 써도 됨 |
+| **원스톱 자동 제작** | 브리프부터 완성까지 멈추지 않고 진행합니다. 방향은 Claude가 고르고 근거를 기록합니다. | "중간 승인 없이", "끝까지 진행해 줘" |
+| **기존 결과물 수정** | 요청한 부분만 바꾸고, 그 변경에 필요한 작업만 다시 합니다. | 바꿀 점을 설명. 새 대화라면 체크포인트 ZIP이나 HTML을 첨부 |
 
-**Staged approval** *(prompt example):*
-
-```
-Make a 45-second cinematic presentation about how maps changed the way we find our way.
-Show me three directions first, then the look-development frames, and wait for my approval at each step.
-```
-
-At each stop, reply with a choice and any changes, for example: `Go with B, but use A's colours.`
-
-**One-stop** *(prompt example):*
+**단계별 승인 제작** *(프롬프트 예시):*
 
 ```
-Make a 30-second cinematic presentation about the history of the color blue.
-Go end to end without stopping for approval: choose the direction yourself and log why,
-run QA with at least two refinement passes, and deliver the HTML and a 1080p MP4.
+지도가 길 찾기를 어떻게 바꿨는지 45초짜리 시네마틱 프레젠테이션으로 만들어 줘.
+먼저 방향 3안을 보여 주고, 그다음 룩 개발 프레임을 보여 줘. 단계마다 내 승인을 받고 진행해 줘.
 ```
 
-**Revise — a small change in the same chat** *(prompt example):*
+멈출 때마다 선택과 수정 사항으로 답하면 됩니다. 예: `B안으로 가되 색은 A안처럼.`
+
+**원스톱 자동 제작** *(프롬프트 예시):*
 
 ```
-In the presentation you just made, change the last line to "Design is choosing a scale."
-and make scene 2 one second shorter.
+파란색의 역사를 30초짜리 시네마틱 프레젠테이션으로 만들어 줘.
+중간 승인 없이 끝까지 진행해 줘. 방향은 직접 고르고 이유를 기록하고,
+QA와 2회 이상의 개선 패스를 거쳐 HTML과 1080p MP4로 납품해 줘.
 ```
 
-**Revise — a bigger change in a new chat** *(prompt example; attach the checkpoint ZIP or the HTML):*
+**기존 결과물 수정 — 같은 대화에서 작은 수정** *(프롬프트 예시):*
 
 ```
-Here is the checkpoint ZIP of a presentation made with Cinematic Design Harness.
-Scene 3: turn the city into a coastline at night. Show me before and after frames first.
+방금 만든 프레젠테이션에서 마지막 문장을 "Design is choosing a scale."로 바꾸고, 2번 장면을 1초 줄여 줘.
 ```
 
-Claude sizes the work to the change. Text, colours or timing are rebuilt and checked on the affected frames only, with
-no full re-render. A new look for one scene re-renders that scene. A new direction or structure goes back to the
-direction stage and asks you again.
+**기존 결과물 수정 — 새 대화에서 큰 수정** *(프롬프트 예시, 체크포인트 ZIP 또는 HTML 첨부):*
 
-## 5. What you receive
+```
+Cinematic Design Harness로 만든 프레젠테이션의 체크포인트 ZIP이야.
+3번 장면의 도시를 밤바다 해안선으로 바꿔 줘. 먼저 수정 전후 프레임을 보여 줘.
+```
 
-| File | What it is | How to use it |
+Claude는 변경 크기에 맞춰 작업량을 정합니다. 문구, 색, 타이밍처럼 작은 수정은 다시 빌드한 뒤 영향받는 프레임만
+확인하고, 전체 렌더링을 반복하지 않습니다. 한 장면의 룩을 바꾸면 그 장면만 다시 렌더링합니다. 방향이나 구성을
+바꾸면 방향 단계로 돌아가 다시 승인을 받습니다.
+
+## 5. 받게 되는 결과물
+
+| 파일 | 내용 | 사용법 |
 |---|---|---|
-| `presentation.html` | the finished piece, one self-contained file | open in Chrome, Edge, Safari or Firefox; → / ← / A / M |
-| Interactive preview | the same file shown inside Claude, where the app supports it | click through it in the chat |
-| `video.mp4` (if asked) | 16:9 or 9:16 recording, picture and sound in sync | share or edit like any video |
-| Look-development frames | PNG key frames rendered by the engine | review the look before the full build |
-| Report | decisions, quality checks, what was and was not verified | read before you share the piece |
-| Checkpoint ZIP | the project source and state | attach it to a new chat to make changes later |
+| `presentation.html` | 완성 작품, 자체 완결형 파일 하나 | Chrome, Edge, Safari, Firefox에서 열기. → / ← / A / M |
+| 인터랙티브 미리보기 | 앱이 지원하면 같은 파일을 Claude 안에서 표시 | 대화 안에서 바로 넘겨 보기 |
+| `video.mp4` (요청 시) | 16:9 또는 9:16 영상, 화면과 소리 동기화 | 일반 영상처럼 공유·편집 |
+| 룩 개발 프레임 | 엔진으로 렌더링한 PNG 핵심 프레임 | 전체 구현 전에 룩 검토 |
+| 보고서 | 결정 사항, 품질 검사, 검증한 것과 못 한 것 | 공유 전에 확인 |
+| 체크포인트 ZIP | 프로젝트 소스와 진행 상태 | 나중에 수정할 때 새 대화에 첨부 |
 
-## 6. Demo
+## 6. 데모
 
-**From Ink to Intelligence — look development** *(verified result).* Five worlds of a 60–90-second English piece on how
-type turned into light, rendered by the engine: the six frames at the top of this page, two playable HTML files and two
-MP4 recordings attached to the [release](https://github.com/figmatutor-info/cinematic-design-harness/releases), and the
-full source in [`examples/from-ink-to-intelligence`](examples/from-ink-to-intelligence/README.md). It shows the
-look-development stage, not a finished piece. Details: [docs/demo](docs/demo/README.md).
+**From Ink to Intelligence — 룩 개발** *(검증된 결과물).* 활자가 빛이 되기까지를 다루는 60–90초짜리 영어 작품의
+다섯 세계를 엔진으로 렌더링한 것입니다. 이 페이지 맨 위의 프레임 6장, [릴리스](https://github.com/figmatutor-info/cinematic-design-harness/releases)에
+첨부한 재생 가능한 HTML 2개와 MP4 2개, [`examples/from-ink-to-intelligence`](examples/from-ink-to-intelligence/README.md)의
+전체 소스로 구성됩니다. 완성 작품이 아니라 룩 개발 단계의 결과물입니다. 자세한 내용: [docs/demo](docs/demo/README.md)
 
-## 7. Questions
+## 7. 자주 묻는 질문
 
-**Why does Claude stop and ask me things?** Staged approval is the default, so you can steer before time goes into the
-build. Ask for one-stop mode if you prefer not to be asked.
+**Claude가 왜 중간에 멈추고 묻나요?** 기본값이 단계별 승인 제작이라서, 구현에 시간을 쓰기 전에 방향을 잡을 수 있게 하기
+위해서입니다. 묻지 않기를 원하면 원스톱 모드로 요청하세요.
 
-**How long does it take?** It depends on the length and on the environment. Frames are rendered in software inside
-Claude's sandbox, so look development, checks and video export take a while. Claude runs long steps in the background
-and saves checkpoints, so work can continue in the next message.
+**얼마나 걸리나요?** 길이와 실행 환경에 따라 다릅니다. Claude의 샌드박스에서는 프레임을 소프트웨어로 렌더링하기 때문에
+룩 개발, 검사, 영상 내보내기에 시간이 걸립니다. 긴 작업은 백그라운드로 돌리고 체크포인트를 저장하므로 다음 메시지에서
+이어서 진행할 수 있습니다.
 
-**Claude says it cannot render frames here.** Some environments lack the headless browser the renders need. Claude
-checks this at the start, still builds the HTML, and tells you which steps it skipped. Claude Code on your own computer
-has the full pipeline.
+**여기서는 프레임을 렌더링할 수 없다고 합니다.** 렌더링에 필요한 헤드리스 브라우저가 없는 환경이 있습니다. Claude는 시작할
+때 이를 확인하고, HTML은 만들되 건너뛴 단계를 알려 줍니다. 내 컴퓨터의 Claude Code에서는 전체 과정을 쓸 수 있습니다.
 
-**Can the text be in Korean?** Yes. Korean is set in Pretendard, with only the characters you use embedded.
+**화면 텍스트를 한국어로 할 수 있나요?** 네. 한글은 Pretendard로 표시하고, 실제로 쓴 글자만 파일에 넣습니다.
 
-**Will it look the same on every computer?** It was verified in headless Chromium with software rendering. Real-GPU
-performance, Safari and Firefox have not been verified yet; please report what you see.
+**모든 컴퓨터에서 똑같이 보이나요?** 헤드리스 Chromium의 소프트웨어 렌더링으로 검증했습니다. 실제 GPU 성능, Safari,
+Firefox는 아직 검증하지 않았으니 보이는 대로 알려 주세요.
 
-**Can I change it later?** Yes. Keep the checkpoint ZIP (or at least the HTML) and use the revise mode.
+**나중에 수정할 수 있나요?** 네. 체크포인트 ZIP(최소한 HTML)을 보관해 두고 기존 결과물 수정 모드로 요청하세요.
 
-## 8. For developers
+## 8. 개발자용 정보
 
-| Capability | Needs |
+| 기능 | 필요한 것 |
 |---|---|
-| Build the HTML | Python 3.8+, Node 18+ |
-| Korean text | `fonttools`, `brotli` |
-| Engine-rendered frames, QA, MP4 | Playwright + Chromium |
-| MP4 encoding | ffmpeg |
+| HTML 빌드 | Python 3.8+, Node 18+ |
+| 한글 텍스트 | `fonttools`, `brotli` |
+| 엔진 렌더 프레임, QA, MP4 | Playwright + Chromium |
+| MP4 인코딩 | ffmpeg |
 
-`python3 tools/env_check.py` reports what the current environment supports and verifies the frozen runtime.
+`python3 tools/env_check.py`가 현재 환경에서 가능한 기능을 알려 주고 동결 런타임을 검증합니다.
 
-**File roles**
+**파일별 역할**
 
-| File | For | Role |
+| 파일 | 대상 | 역할 |
 |---|---|---|
-| `README.md`, `README.ko.md` | people | install and usage guide (same content in English and Korean) |
-| `SKILL.md` | Claude | master production guide: defaults, quality bar, modes, delivery |
-| `START_HERE_V2.md` | Claude | internal production process, step by step; the entry point when the ZIP is attached |
-| `references/` | Claude | input types, modes, gate messages, environments |
-| `CLAUDE.md` | Claude Code | only for sessions working inside this repository (maintenance); not in the Skill or ZIP |
-| `docs/playbook/`, `docs/ENGINE_API_*.md`, `docs/KITS.md` | Claude and developers | design method and API |
-| `docs/guide/` | people | install, usage, update and maintenance guides (Korean), example prompts, known limitations |
+|  `README.md`, `README.en.md` | 사람 | 설치·사용 가이드(영문과 한국어 동일 내용) |
+| `SKILL.md` | Claude | 총괄 제작 지침: 기본값, 품질 기준, 모드, 납품 기준 |
+| `START_HERE_V2.md` | Claude | 내부 제작 프로세스. ZIP 첨부 방식의 시작점 |
+| `references/` | Claude | 입력 유형, 모드, 게이트 메시지, 실행 환경 |
+| `CLAUDE.md` | Claude Code | 이 저장소 안에서 작업하는 세션(유지보수)용. Skill과 ZIP에는 포함하지 않음 |
+| `docs/playbook/`, `docs/ENGINE_API_*.md`, `docs/KITS.md` | Claude, 개발자 | 디자인 방법론과 API |
+| `docs/guide/` | 사람 | 설치·사용·업데이트·유지보수 가이드, 예시 프롬프트, 알려진 제한 |
 
-**Repository layout**
+**저장소 구조**
 
-| Path | What |
+| 경로 | 내용 |
 |---|---|
-| `runtime-v2/` | frozen engine 2.0.0 (bundles three.js r187), font pack, Artifacts template, `MANIFEST.json` hashes |
-| `runtime-v1/` | frozen engine 1.0.0, kept byte-identical for compatibility and regression |
-| `kits/` | optional kits: camera, typography, geometry, dataviz, ui, icons, sound (hash-verified) |
-| `fonts/`, `LICENSES/` | Pretendard sources and all font / three.js licenses |
-| `templates/starter.js` | starter presentation |
-| `tools/` | `harness.py` driver, `assemble_v2.py` assembler, `qa/`, `export/`, `env_check.py`, `extract_presentation.py` |
-| `engine-src/`, `build/`, `tests/` | engine source, build and verification decks (maintainers) |
-| `scripts/` | release packaging (`build_release.py`) and verification (`verify_release.py`) |
-| `examples/` | source of the demo |
+| `runtime-v2/` | 동결 엔진 2.0.0(three.js r187 포함), 폰트 팩, 아티팩트 템플릿, `MANIFEST.json` 해시 |
+| `runtime-v1/` | 동결 엔진 1.0.0. 호환성과 회귀 검사를 위해 바이트 단위로 보존 |
+| `kits/` | 선택형 키트 7종: camera, typography, geometry, dataviz, ui, icons, sound(해시 검증) |
+| `fonts/`, `LICENSES/` | Pretendard 원본과 모든 폰트·three.js 라이선스 |
+| `templates/starter.js` | 스타터 프레젠테이션 |
+| `tools/` | `harness.py`(진행 관리), `assemble_v2.py`(조립기), `qa/`, `export/`, `env_check.py`, `extract_presentation.py` |
+| `engine-src/`, `build/`, `tests/` | 엔진 소스, 빌드, 검증용 덱(유지보수자용) |
+| `scripts/` | 릴리스 패키징(`build_release.py`)과 검증(`verify_release.py`) |
+| `examples/` | 데모 소스 |
 
-Releases are built from this repository: `python3 scripts/verify_release.py --smoke`, then
-`python3 scripts/build_release.py --demos`. See [update and maintenance (Korean)](docs/guide/UPDATE.ko.md) and the
-[release checklist](docs/guide/RELEASE_CHECKLIST.md).
+릴리스는 이 저장소에서 만듭니다: `python3 scripts/verify_release.py --smoke` 다음 `python3 scripts/build_release.py --demos`.
+[업데이트·유지보수 가이드](docs/guide/UPDATE.ko.md)와 [릴리스 체크리스트](docs/guide/RELEASE_CHECKLIST.md)를 참고하세요.
 
-## 9. Status, limitations, feedback
+## 9. 상태·제한 사항·피드백
 
-This is a **beta**. Verified: the frozen runtime's regression and self-tests in headless Chromium with software WebGL
-(`docs/STATUS.md`), and this release's packaging checks (structure, hashes, paths, builds from the packaged Skill). Not
-yet verified: real-GPU performance, Safari and Firefox, full behaviour in the Artifacts runtime, and Skill triggering
-across products. Known limits: [docs/guide/KNOWN_LIMITATIONS.md](docs/guide/KNOWN_LIMITATIONS.md).
+**베타**입니다. 검증한 것: 동결 런타임의 회귀·자가 테스트(헤드리스 Chromium + 소프트웨어 WebGL, `docs/STATUS.md`)와
+이번 릴리스의 패키징 검사(구조, 해시, 경로, 패키징된 Skill에서의 빌드). 아직 검증하지 않은 것: 실제 GPU 성능, Safari·Firefox,
+아티팩트 런타임에서의 전체 동작, 제품별 Skill 호출. 알려진 제한: [docs/guide/KNOWN_LIMITATIONS.md](docs/guide/KNOWN_LIMITATIONS.md)
 
-Report problems with the [bug report](https://github.com/figmatutor-info/cinematic-design-harness/issues/new?template=bug_report.yml)
-form and ideas with the [feature request](https://github.com/figmatutor-info/cinematic-design-harness/issues/new?template=feature_request.yml) form.
+문제는 [버그 리포트](https://github.com/figmatutor-info/cinematic-design-harness/issues/new?template=bug_report.yml),
+아이디어는 [기능 요청](https://github.com/figmatutor-info/cinematic-design-harness/issues/new?template=feature_request.yml) 양식으로 알려 주세요.
 
-## 10. Reference
+## 10. 레퍼런스
 
-Inspired by **[The Last Boring Slide](https://claude.ai/artifact/Cy2d8Vn63CnzCtonA1LSah)**, a 13-scene, hand-crafted
-WebGL presentation. The engine and the method were developed by analysing it as a quality benchmark and implementing
-them independently (see `docs/CINEMATIC_PLAYBOOK_V1.md` §0). No code, images, audio or text from it are included in this
-repository.
+13장면짜리 수작업 WebGL 프레젠테이션 **[The Last Boring Slide](https://claude.ai/artifact/Cy2d8Vn63CnzCtonA1LSah)**에서
+영감을 받았습니다(Inspired by). 엔진과 방법론은 이 작품을 품질 기준으로 분석한 뒤 독립적으로 구현했습니다
+(`docs/CINEMATIC_PLAYBOOK_V1.md` §0 참고). 이 작품의 코드, 이미지, 오디오, 텍스트는 이 저장소에 포함되어 있지 않습니다.
 
-## License
+## 라이선스
 
-The harness is released under the [MIT License](LICENSE), copyright 2026 HuddlingClub. Bundled third-party components
-keep their own licenses: three.js (MIT) and the fonts Inter, Fraunces, IBM Plex Mono, Arimo, Pretendard (SIL Open Font
-License 1.1). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+하네스는 [MIT 라이선스](LICENSE)로 배포합니다(Copyright 2026 HuddlingClub). 포함된 서드파티 구성 요소는 각자의
+라이선스를 따릅니다: three.js(MIT), 폰트 Inter, Fraunces, IBM Plex Mono, Arimo, Pretendard(SIL Open Font License 1.1).
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)를 참고하세요.

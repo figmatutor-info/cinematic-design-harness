@@ -27,13 +27,16 @@ SKILL_INCLUDE = [
 ]
 # The original upload-a-ZIP harness layout, plus the master guide, licenses and release notes. CLAUDE.md stays out.
 STANDALONE_INCLUDE = [
-    'START_HERE_V2.md', 'SKILL.md', 'references', 'README.md', 'README.ko.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md',
+    'START_HERE_V2.md', 'SKILL.md', 'references', 'README.md', 'README.en.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md',
     'CHANGELOG.md', 'VERSION',
     'runtime-v1', 'runtime-v2', 'kits', 'fonts', 'LICENSES', 'templates', 'tools', 'docs', 'engine-src', 'build', 'tests',
 ]
 STANDALONE_EXCLUDE_DIRS = {'docs/demo'}
 # Files whose content differs in the standalone archive: archive path -> repository source.
-STANDALONE_OVERRIDES = {'README.md': 'scripts/templates/STANDALONE_README.md'}
+# README.md is the standalone entry point, so the repository's Korean guide ships as README.ko.md beside it.
+STANDALONE_OVERRIDES = {'README.md': 'scripts/templates/STANDALONE_README.md', 'README.ko.md': 'README.md'}
+# Archive paths that have no file of their own in the repository; each one needs a STANDALONE_OVERRIDES entry.
+STANDALONE_EXTRA = ['README.ko.md']
 EXCLUDE_NAMES = {'__pycache__', '.jobs', '.DS_Store', 'node_modules', 'checkpoints', 'STATE.json'}
 EXCLUDE_SUFFIXES = ('.pyc', '.log', '.out', '.wav')
 EXECUTABLE = ('.sh', '.py', '.mjs')
@@ -150,7 +153,7 @@ def build(out_dir, repo_snapshot=False, keep_dirs=True, demos=False):
     ver = read_version(); eng_ver, eng_sha = engine_info()
     out_dir = os.path.abspath(out_dir); os.makedirs(out_dir, exist_ok=True)
     skill_files = collect(SKILL_INCLUDE)
-    standalone_files = collect(STANDALONE_INCLUDE, STANDALONE_EXCLUDE_DIRS)
+    standalone_files = sorted(set(collect(STANDALONE_INCLUDE, STANDALONE_EXCLUDE_DIRS) + STANDALONE_EXTRA))
     assets = {
         f'{SKILL_NAME}-skill-v{ver}.zip': write_zip(os.path.join(out_dir, f'{SKILL_NAME}-skill-v{ver}.zip'), SKILL_NAME, skill_files),
         f'{STANDALONE_NAME}-standalone-v{ver}.zip': write_zip(os.path.join(out_dir, f'{STANDALONE_NAME}-standalone-v{ver}.zip'), STANDALONE_NAME, standalone_files, overrides=STANDALONE_OVERRIDES),
@@ -166,11 +169,12 @@ def build(out_dir, repo_snapshot=False, keep_dirs=True, demos=False):
     with open(os.path.join(out_dir, 'SHA256SUMS.txt'), 'w') as fh:
         for n in sorted(sums):
             fh.write(f'{sums[n]}  {n}\n')
-    size = lambda fs: sum(os.path.getsize(os.path.join(ROOT, f)) for f in fs)
+    # Sizes come from the bytes that go into the archive, so archive paths with an override resolve to their source.
+    size = lambda fs, ov=None: sum(os.path.getsize(os.path.join(ROOT, (ov or {}).get(f, f))) for f in fs)
     manifest = {
         'release': ver, 'tag': f'v{ver}', 'engine': {'version': eng_ver, 'sha256': eng_sha},
         'skill': {'name': SKILL_NAME, 'files': len(skill_files), 'uncompressed_bytes': size(skill_files)},
-        'standalone': {'top': STANDALONE_NAME, 'files': len(standalone_files), 'uncompressed_bytes': size(standalone_files)},
+        'standalone': {'top': STANDALONE_NAME, 'files': len(standalone_files), 'uncompressed_bytes': size(standalone_files, STANDALONE_OVERRIDES)},
         'assets': {n: {'bytes': os.path.getsize(p), 'sha256': sums[n]} for n, p in assets.items()},
     }
     json.dump(manifest, open(os.path.join(out_dir, 'release-manifest.json'), 'w'), indent=1)

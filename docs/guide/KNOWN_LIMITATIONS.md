@@ -34,6 +34,6 @@
 ## Decisions recorded for the first public release · 첫 공개 전 결정 사항
 
 - Project license: MIT, copyright HuddlingClub (`LICENSE`).
-- Reference: "Inspired by" The Last Boring Slide, cited by title and link in `README.md`, `README.ko.md`,
+- Reference: "Inspired by" The Last Boring Slide, cited by title and link in `README.md`, `README.en.md`,
   `THIRD_PARTY_NOTICES.md` and `docs/CINEMATIC_PLAYBOOK_V1.md` §0 (analysed as a benchmark, implemented independently;
   a code comparison for this release found no reused code).

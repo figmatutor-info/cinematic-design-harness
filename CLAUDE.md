@@ -10,7 +10,7 @@ for Claude Code sessions opened inside the repository; it is not part of the Ski
 - Never edit `runtime-v1/`, `runtime-v2/` or `kits/` by hand; the assembler and `scripts/verify_release.py` check their hashes.
 - Engine changes go through `engine-src/` → `build/freeze.sh <version>` → `tests/release_check.sh`, with a new engine
   version and an "Engine" entry in `CHANGELOG.md`. Keep engine, packaging and documentation changes in separate commits.
-- File roles: `README.md` / `README.ko.md` = user guide (same content in both languages); `SKILL.md` = master guide for the
+- File roles: `README.md` (Korean, the default on GitHub) / `README.en.md` = user guide (same content in both languages); `SKILL.md` = master guide for the
   AI; `START_HERE_V2.md` = internal production process; `references/` = on-demand detail for the AI; `docs/guide/` = Korean
   guides; `docs/playbook/` = the design method (do not change it as part of packaging work).
 - No personal data, API keys, tokens or machine-specific paths in commits.

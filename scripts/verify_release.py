@@ -17,7 +17,7 @@ import build_release as br  # noqa: E402
 
 FROZEN_ENGINES = {'2.0.0': '5c4e57b5b5f5c56bf6f3996bfc1cf1f56ada12935181939b1a04ee7a767e9123'}
 FROZEN_V1 = '1.0.0'
-REQUIRED = ['README.md', 'README.ko.md', 'SKILL.md', 'CLAUDE.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'CHANGELOG.md', 'VERSION',
+REQUIRED = ['README.md', 'README.en.md', 'SKILL.md', 'CLAUDE.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'CHANGELOG.md', 'VERSION',
             'SECURITY.md', 'CONTRIBUTING.md', '.gitignore', 'START_HERE_V2.md',
             'references/WORKFLOWS.md', 'references/ENVIRONMENTS.md',
             'docs/guide/INSTALL.ko.md', 'docs/guide/USAGE.ko.md', 'docs/guide/UPDATE.ko.md',
@@ -32,7 +32,7 @@ LICENSE_FILES = ['LICENSES/three.js-MIT.txt', 'LICENSES/Inter-OFL.txt', 'LICENSE
                  'LICENSES/IBM-Plex-Mono-OFL.txt', 'LICENSES/Arimo-OFL.txt', 'fonts/LICENSES/Pretendard-OFL.txt',
                  'examples/from-ink-to-intelligence/licenses/EB-Garamond-OFL.txt',
                  'examples/from-ink-to-intelligence/licenses/JetBrains-Mono-OFL.txt']
-SKILL_MUST_NOT_CONTAIN = ['CLAUDE.md', 'README.md', 'README.ko.md', 'STATE.json', '.jobs/', 'docs/PLAN_V2.md', 'engine-src/', 'tests/', 'runtime-v1/', 'build/',
+SKILL_MUST_NOT_CONTAIN = ['CLAUDE.md', 'README.md', 'README.en.md', 'STATE.json', '.jobs/', 'docs/PLAN_V2.md', 'engine-src/', 'tests/', 'runtime-v1/', 'build/',
                           'tools/v1-tools/', 'dist/', '.github/', 'examples/', 'docs/guide/', 'docs/demo/']
 ALLOWED_FRONTMATTER = {'name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools'}
 TEXT_EXT = ('.md', '.py', '.js', '.mjs', '.ts', '.sh', '.json', '.yml', '.yaml', '.html', '.txt', '.css', '')

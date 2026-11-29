@@ -59,7 +59,7 @@ These are installed by the user (or present in the environment) and are not incl
 
 - No third-party reference presentation (its code, images, audio or text) is included in the repository or the release
   archives. The engine and method were inspired by [The Last Boring Slide](https://claude.ai/artifact/Cy2d8Vn63CnzCtonA1LSah), a hand-crafted WebGL
-  presentation analysed as the quality benchmark and implemented independently (cited in `README.md`, `README.ko.md`
+  presentation analysed as the quality benchmark and implemented independently (cited in `README.md`, `README.en.md`
   and `docs/CINEMATIC_PLAYBOOK_V1.md` §0); it is cited, not bundled.
 - No audio samples: all sound is synthesized at run time by the engine.
 - No icon sets: `kits/icons.js` draws its icons from its own geometry.

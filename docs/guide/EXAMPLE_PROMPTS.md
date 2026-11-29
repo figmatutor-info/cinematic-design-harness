@@ -1,7 +1,7 @@
 # More example prompts · 추가 예시 프롬프트
 
 The three request levels and the three production modes are explained, with templates, in
-[README.md](../../README.md#3-write-your-request-three-levels) and [README.ko.md](../../README.ko.md#3-요청-작성하기-세-가지-레벨).
+[README.en.md](../../README.en.md#3-write-your-request-three-levels) and [README.md](../../README.md#3-요청-작성하기-세-가지-레벨).
 This page adds prompts for other situations. All of them are **prompt examples**: none has been produced as a finished
 piece. Copy them and replace the parts in angle brackets.
 

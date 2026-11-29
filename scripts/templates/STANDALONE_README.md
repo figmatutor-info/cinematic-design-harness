@@ -17,9 +17,9 @@ Use the attached Cinematic Harness ZIP and follow its START_HERE_V2.md.
 <요청: 한 문장, 브리프, 또는 아트 디렉션>
 ```
 
-Request templates (three levels), production modes and examples: `README.ko.md` in this package and the repository
-https://github.com/figmatutor-info/cinematic-design-harness (English README). Install, usage and update guides:
-`docs/guide/`.
+Request templates (three levels), production modes and examples: `README.ko.md` (Korean) and `README.en.md` (English)
+in this package, and the repository https://github.com/figmatutor-info/cinematic-design-harness. Install, usage and
+update guides: `docs/guide/`.
 
 ## For the AI
 
