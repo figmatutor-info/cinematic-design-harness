@@ -1,0 +1,52 @@
+name: release
+
+# Push a tag such as v0.1.0-beta. The workflow verifies the tree, builds the archives from the repository
+# and publishes them as a GitHub (pre-)release. Tags with a hyphen (e.g. -beta, -rc.1) become pre-releases.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: pip install fonttools brotli
+      - name: Check that the tag matches VERSION
+        run: |
+          test "v$(cat VERSION)" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != v$(cat VERSION)"; exit 1; }
+      - name: Verify
+        run: python3 scripts/verify_release.py --smoke
+      - name: Build archives and demo HTML (from examples/)
+        run: python3 scripts/build_release.py --demos
+      - name: Release notes from CHANGELOG
+        run: |
+          python3 - <<'PY'
+          import re
+          v = open('VERSION').read().strip()
+          s = open('CHANGELOG.md', encoding='utf-8').read()
+          m = re.search(r'^## \[' + re.escape(v) + r'\].*?(?=^## \[|\Z)', s, re.S | re.M)
+          open('dist/RELEASE_NOTES.md', 'w', encoding='utf-8').write(m.group(0) if m else f'Release {v}')
+          PY
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          FILES="dist/*.zip dist/*.html dist/SHA256SUMS.txt dist/release-manifest.json"
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" $FILES --clobber      # release made by hand first: refresh the assets
+          else
+            PRE=""; case "${GITHUB_REF_NAME}" in *-*) PRE="--prerelease";; esac
+            gh release create "${GITHUB_REF_NAME}" $PRE --title "${GITHUB_REF_NAME}" --notes-file dist/RELEASE_NOTES.md $FILES
+          fi
+      # Demo MP4 recordings are rendered offline (software rendering is too slow for CI); upload them by hand:
+      #   gh release upload <tag> demo-opening-prototype-1080p.mp4 demo-lookdev-worlds-1080p.mp4

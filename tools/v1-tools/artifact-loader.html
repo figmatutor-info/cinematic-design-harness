@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Presentation</title>
+<style>html,body{margin:0;background:#000;color:#ddd;font:14px/1.5 system-ui,sans-serif}#ce-status{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;white-space:pre-wrap}</style>
+</head>
+<body>
+<div id="ce-status">Loading the engine from the conversation's uploaded files…</div>
+<!--
+  EXPERIMENTAL, UNVERIFIED IN A REAL CLAUDE ARTIFACT. Workflow W3 in START_HERE.md.
+  A tiny artifact that does NOT contain the engine: it reads the uploaded files cinematic-engine.js,
+  cinematic-fonts.js and artifact-template.html through window.fs.readFile (an API some Claude artifact runtimes
+  have exposed for uploaded files) and injects them. Only the presentation below is written as artifact text.
+  If window.fs is missing, it says so: use workflow W1 (sandbox assembly) or W2 (local player) instead.
+-->
+<script id="ce-presentation">
+/* ▼ paste the presentation file here (it must set window.CinematicPresentation) ▼ */
+window.CinematicPresentation = window.CinematicPresentation || null;
+/* ▲ end of presentation ▲ */
+</script>
+<script>
+(async function () {
+  var status = document.getElementById('ce-status');
+  var say = function (m) { status.textContent = m; };
+  async function read(name) {
+    if (!window.fs || typeof window.fs.readFile !== 'function') throw new Error('window.fs.readFile is not available in this artifact runtime.');
+    var data = await window.fs.readFile(name, { encoding: 'utf8' });
+    if (typeof data !== 'string') data = new TextDecoder().decode(data);
+    if (!data || data.length < 100) throw new Error('Uploaded file "' + name + '" is missing or empty.');
+    return data;
+  }
+  function inject(code, id) { var s = document.createElement('script'); s.id = id; s.textContent = code; document.body.appendChild(s); }
+  try {
+    var engine = await read('cinematic-engine.js');
+    var fonts = await read('cinematic-fonts.js');
+    var tpl = await read('artifact-template.html');
+    var pick = function (re, what) { var m = re.exec(tpl); if (!m) throw new Error('artifact-template.html: ' + what + ' not found'); return m[1]; };
+    inject(pick(/<script>\s*(\/\* Error capture[\s\S]*?)<\/script>/, 'error capture'), 'ce-errors');
+    inject(engine, 'ce-engine');
+    if (!window.CinematicEngine) throw new Error('Engine code ran but window.CinematicEngine is missing (CSP may block injected scripts).');
+    inject(fonts, 'ce-fonts');
+    if (!window.CinematicPresentation) throw new Error('No presentation: paste the presentation file into the marked <script>.');
+    status.remove();
+    inject(pick(/<script id="ce-boot">([\s\S]*?)<\/script>/, 'boot script'), 'ce-boot');
+  } catch (e) {
+    say('Could not load the engine inside this artifact.\n\n' + (e && e.message || e) +
+      '\n\nUse the assembled HTML file instead (workflow W1), or the local player.html (workflow W2).');
+    console.error(e);
+  }
+})();
+</script>
+</body>
+</html>

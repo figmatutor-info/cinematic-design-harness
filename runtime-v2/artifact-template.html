@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>@@TITLE@@</title>
+<style>html,body{margin:0;background:#000;color:#eee;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#ce-report,#ce-player,#ce-fatal{position:fixed;inset:0;z-index:50;overflow:auto;padding:28px;box-sizing:border-box;background:#0d0e10f2}
+#ce-report pre,#ce-fatal pre{white-space:pre-wrap;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#cfd3da}
+#ce-player textarea{width:100%;height:52vh;box-sizing:border-box;background:#16181c;color:#e6e6e6;border:1px solid #333;border-radius:6px;padding:10px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace}
+#ce-player button{margin:10px 10px 0 0;padding:8px 16px;border-radius:6px;border:0;background:#e8a33d;color:#1a1206;font-weight:600;cursor:pointer}
+#ce-player .drop{border:1px dashed #555;border-radius:8px;padding:18px;margin:12px 0;color:#aaa}
+.ce-ok{color:#7fd18b}.ce-bad{color:#ff7b72}</style>
+<script>
+/* Error capture installed before anything else, so self-test and the fatal overlay can report it. */
+window.__ceErrors = [];
+(function () {
+  var push = function (m) { window.__ceErrors.push(String(m).slice(0, 600)); };
+  window.addEventListener('error', function (e) { push('error: ' + (e.error && e.error.stack || e.message)); });
+  window.addEventListener('unhandledrejection', function (e) { push('unhandled: ' + (e.reason && e.reason.stack || e.reason)); });
+  var ce = console.error.bind(console);
+  console.error = function () { push('console.error: ' + Array.prototype.join.call(arguments, ' ')); ce.apply(null, arguments); };
+})();
+</script>
+</head>
+<body>
+<!-- ═══ 1. ENGINE: verbatim copy of runtime/cinematic-engine.js (three.js r187 bundled). Never edit. ═══ -->
+<script id="ce-engine">/*@@ENGINE@@*/</script>
+<!-- ═══ 2. FONTS: verbatim copy of runtime/cinematic-fonts.js (OFL fonts as data URLs). Never edit. ═══ -->
+<script id="ce-fonts">/*@@FONTS@@*/</script>
+<!-- ═══ 2b. KITS (V2, optional): verbatim copies of kits/*.js requested by the presentation. Never edit. ═══ -->
+<script id="ce-kits">/*@@KITS@@*/</script>
+<!-- ═══ 3. PRESENTATION: the only part written per project. Must set window.CinematicPresentation. ═══ -->
+<script id="ce-presentation">/*@@PRESENTATION@@*/</script>
+<!-- ═══ 4. BOOT: authoring defaults, self-test, player mode. Part of the runtime, never edit per project. ═══ -->
+<script id="ce-boot">
+(function () {
+  'use strict';
+  var E = window.CinematicEngine;
+  var F = window.CinematicFonts || { files: [], table: {} };
+  var qs = new URLSearchParams(location.search);
+
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  function fatal(msg) {
+    var d = document.getElementById('ce-fatal') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'ce-fatal' }));
+    d.innerHTML = '<h2 class="ce-bad">Presentation could not start</h2><pre>' + esc(msg) + '\n\n' + esc(window.__ceErrors.join('\n')) + '</pre>';
+    console.error('[cinematic] ' + msg);
+  }
+  if (!E) { fatal('CinematicEngine global missing: the engine script was not inlined.'); return; }
+
+  /** Fill defaults around the presentation config and start the engine's own createPresentation(). */
+  function run(factory) {
+    var cfg;
+    // V2: instantiate the kits that were inlined (each is a function of E), before the presentation sees E
+    var K = window.CinematicKitDefs || {};
+    E.kits = E.kits || {};
+    var kitNames = Object.keys(K);
+    for (var ki = 0; ki < kitNames.length; ki++) {
+      try { E.kits[kitNames[ki]] = K[kitNames[ki]](E); } catch (e) { fatal('Kit "' + kitNames[ki] + '" failed to load:\n' + (e && e.stack || e)); return Promise.resolve(null); }
+    }
+    window.__ceMeta = { engine: E.VERSION || '1.x', kits: kitNames, template: '@@VERSION@@' };
+    try { cfg = typeof factory === 'function' ? factory(E) : factory; } catch (e) { fatal('CinematicPresentation(E) threw:\n' + (e && e.stack || e)); return Promise.resolve(null); }
+    if (!cfg || !cfg.scenes || !cfg.scenes.length) { fatal('CinematicPresentation(E) must return { scenes: [...] }.'); return Promise.resolve(null); }
+    var ids = {};
+    for (var i = 0; i < cfg.scenes.length; i++) {
+      var s = cfg.scenes[i];
+      if (!s || !s.id || !s.create || !s.beats || !s.beats.length) { fatal('Scene #' + i + ' needs id, title, beats[] and create(ctx).'); return Promise.resolve(null); }
+      if (ids[s.id]) { fatal('Duplicate scene id "' + s.id + '".'); return Promise.resolve(null); }
+      ids[s.id] = 1;
+    }
+    if (cfg.title) document.title = cfg.title;
+    var transitions = Object.assign(E.transitionLibrary(), cfg.transitions || {});
+    for (var j = 0; j < cfg.scenes.length; j++) {
+      var w = cfg.scenes[j].enterWith;
+      if (w && !transitions[w]) { fatal('Scene "' + cfg.scenes[j].id + '" enters with unknown transition "' + w + '". Known: ' + Object.keys(transitions).join(', ')); return Promise.resolve(null); }
+    }
+    if (qs.has('selftest') && !qs.has('headless')) {           // the deck test API needs headless mode (no live loop)
+      qs.set('headless', ''); history.replaceState(null, '', '?' + qs.toString().replace(/=(&|$)/g, '$1') + location.hash);
+    }
+    window.__cePresentation = cfg;
+    return E.createPresentation({
+      scenes: cfg.scenes,
+      transitions: transitions,
+      fonts: Object.assign({}, F.table, cfg.fonts || {}),
+      fontFiles: (F.files || []).concat(cfg.fontFiles || []),
+      audio: E.mergeDesigns(E.soundPack(cfg.audio ? { key: cfg.audio.key, tonal: cfg.audio.tonal } : {}), cfg.audio || {}),
+      fontFallback: cfg.fontFallback || F.fallback || [],
+      loadingText: cfg.loadingText || cfg.title || 'Loading',
+    }).then(function (deck) {
+      if (deck && qs.has('record') && !qs.has('headless')) recorder(deck);
+      if (deck && qs.has('selftest')) return selfTest(deck, cfg).then(function () { return deck; });
+      return deck;
+    }).catch(function (e) { fatal('createPresentation failed:\n' + (e && e.stack || e)); return null; });
+  }
+
+
+  /** V2: real-time recorder (?record): Shift+R restarts the autoplay and records canvas + sound to WebM in the browser.
+   *  Fallback for machines without ffmpeg; frame rate is whatever the machine plays at. */
+  function recorder(deck) {
+    var tag = document.body.appendChild(Object.assign(document.createElement('div'), { id: 'ce-rec' }));
+    tag.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:9;font:12px/1.2 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:4px';
+    tag.textContent = 'Shift+R: record from the start (WebM)';
+    var rec = null, chunks = [];
+    var stop = function () { if (rec && rec.state !== 'inactive') rec.stop(); };
+    document.addEventListener('keydown', function (e) {
+      if (!(e.shiftKey && (e.key === 'R' || e.key === 'r'))) return;
+      e.preventDefault(); e.stopPropagation();
+      if (rec) { stop(); return; }
+      var stream = document.getElementById('stage').captureStream(60);
+      try { var A = deck.o.audio; A.unlock(); var ctx = A.context, mx = A.mixer; if (ctx && mx) { var dst = ctx.createMediaStreamDestination(); mx.master.connect(dst); dst.stream.getAudioTracks().forEach(function (t) { stream.addTrack(t); }); } } catch (err) { console.warn('record: no audio track', err); }
+      var types = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'], type = null;
+      for (var i = 0; i < types.length; i++) if (window.MediaRecorder && MediaRecorder.isTypeSupported(types[i])) { type = types[i]; break; }
+      if (!type) { tag.textContent = 'Recording is not supported in this browser'; return; }
+      rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 12e6 }); chunks = [];
+      rec.ondataavailable = function (ev) { if (ev.data.size) chunks.push(ev.data); };
+      rec.onstop = function () { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' })); a.download = (document.title || 'presentation') + '.webm'; document.body.appendChild(a); a.click(); a.remove(); tag.textContent = 'Saved. Shift+R records again'; rec = null; };
+      deck.jump(0, 0); deck.setAuto(true); rec.start(1000); tag.textContent = '\u25CF recording (stops at the end, or Shift+R)';
+      var iv = setInterval(function () { if (!deck.auto) { clearInterval(iv); setTimeout(stop, 1500); } }, 250);
+    }, true);
+  }
+  /** In-browser self-test: renders every beat and every entry transition, measures portal hand-offs. */
+  function selfTest(deck, cfg) {
+    var T = deck.test, out = { ok: true, engine: E.VERSION || '1.x', scenes: [], transitions: [], errors: [], layoutWarnings: [], canvas: T.size() };
+    var lum = function (px) { var s = 0, n = 0, mn = 255, mx = 0; for (var i = 0; i < px.length; i += 4 * 97) { var l = (px[i] + px[i + 1] + px[i + 2]) / 3; s += l; n++; if (l < mn) mn = l; if (l > mx) mx = l; } return { mean: +(s / n).toFixed(1), range: mx - mn }; };
+    var diff = function (a, b) { var mx = 0, sum = 0, n = 0; for (var i = 0; i < a.length; i += 4) { var e = Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2])); if (e > mx) mx = e; sum += e; n++; } return { max: mx, mean: +(sum / n).toFixed(3) }; };
+    var chain = Promise.resolve();
+    cfg.scenes.forEach(function (sc, si) {
+      sc.beats.forEach(function (b, bi) {
+        [0.5, 1.02].forEach(function (f) {
+          chain = chain.then(function () { return T.seek(sc.id, bi, (b.delay || 0) + b.dur * f); }).then(function () {
+            var st = lum(T.read()); var blank = st.range < 2;
+            out.scenes.push({ scene: sc.id, beat: bi, at: f, mean: st.mean, blank: blank });
+            if (T.layout) T.layout().forEach(function (b) {   // V2: text outside the 1920x1080 design frame (warning, not failure)
+              if (b.x < -8 || b.y < -8 || b.x + b.w > 1928 || b.y + b.h > 1088) out.layoutWarnings.push({ scene: sc.id, beat: bi, at: f, text: b.text, box: [Math.round(b.x), Math.round(b.y), Math.round(b.w), Math.round(b.h)] });
+            });
+          });
+        });
+      });
+      if (si > 0) chain = chain.then(function () {
+        var prev = cfg.scenes[si - 1], last = prev.beats.length - 1, aEnd;
+        return T.seek(prev.id, last, 60).then(function () { aEnd = T.read().slice(); return T.trans(sc.id, 0); })
+          .then(function () { var d0 = diff(aEnd, T.read()); return T.trans(sc.id, 0.5).then(function () { return T.trans(sc.id, 1); }).then(function () {
+            var name = sc.enterWith || 'fade';
+            var rec = { into: sc.id, transition: name, startVsLastFrame: d0 };
+            if (/^portal/.test(name)) rec.pixelMatched = d0.max <= 2;
+            out.transitions.push(rec);
+          }); });
+      });
+    });
+    return chain.then(function () {
+      out.errors = window.__ceErrors.slice();
+      out.qa = T.qa ? T.qa() : [];
+      out.blankFrames = out.scenes.filter(function (r) { return r.blank; }).length;
+      out.ok = out.errors.length === 0 && out.transitions.every(function (t) { return t.pixelMatched !== false; });
+      window.__selftest = out;
+      console.log('[cinematic selftest] ' + JSON.stringify(out));
+      if (!qs.has('quiet')) {
+        var d = document.body.appendChild(Object.assign(document.createElement('div'), { id: 'ce-report' }));
+        d.innerHTML = '<h2 class="' + (out.ok ? 'ce-ok">Self-test passed' : 'ce-bad">Self-test FAILED') + '</h2><p>' + out.scenes.length + ' frames rendered, ' + out.transitions.length + ' transitions, ' + out.blankFrames + ' blank-looking frames (blank can be intended), ' + out.errors.length + ' errors.</p><pre>' + esc(JSON.stringify(out, null, 1)) + '</pre>';
+      }
+    }).catch(function (e) { out.ok = false; out.errors.push(String(e && e.stack || e)); window.__selftest = out; fatal('self-test crashed:\n' + (e && e.stack || e)); });
+  }
+
+  /** Player mode: no presentation inlined. Load one from a .js file or pasted code (local use, no tools needed). */
+  function player() {
+    var stored = null;
+    try { stored = sessionStorage.getItem('ce-player-code'); } catch (e) { /* storage unavailable */ }
+    if (stored && (qs.has('selftest') || qs.has('autorun'))) return start(stored);
+    var d = document.body.appendChild(Object.assign(document.createElement('div'), { id: 'ce-player' }));
+    d.innerHTML = '<h2>Cinematic engine · player</h2><p>This file contains the engine and fonts but no presentation. Drop a presentation <code>.js</code> file (one that sets <code>window.CinematicPresentation</code>) or paste its code.</p><div class="drop" id="ce-drop">Drop presentation.js here, or <input type="file" id="ce-file" accept=".js,.txt"></div><textarea id="ce-code" spellcheck="false" placeholder="window.CinematicPresentation = function (E) { return { scenes: [ ... ] }; };"></textarea><br><button id="ce-run">Run</button><button id="ce-test">Run self-test</button>';
+    var ta = d.querySelector('#ce-code');
+    if (stored) ta.value = stored;
+    var readFile = function (f) { var r = new FileReader(); r.onload = function () { ta.value = r.result; }; r.readAsText(f); };
+    d.querySelector('#ce-file').onchange = function (e) { if (e.target.files[0]) readFile(e.target.files[0]); };
+    d.addEventListener('dragover', function (e) { e.preventDefault(); });
+    d.addEventListener('drop', function (e) { e.preventDefault(); if (e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]); });
+    var save = function () { try { sessionStorage.setItem('ce-player-code', ta.value); } catch (e) { /* ignore */ } };
+    d.querySelector('#ce-run').onclick = function () { save(); d.remove(); start(ta.value); };
+    d.querySelector('#ce-test').onclick = function () { save(); var q = new URLSearchParams(location.search); q.set('selftest', '1'); location.search = q.toString(); };
+  }
+  function start(code) {
+    try { (0, eval)(code); } catch (e) { fatal('Presentation code has a syntax or runtime error:\n' + (e && e.stack || e)); return; }
+    if (!window.CinematicPresentation) { fatal('The code ran but did not set window.CinematicPresentation.'); return; }
+    run(window.CinematicPresentation);
+  }
+
+  window.CinematicBoot = { run: run, selfTest: selfTest, version: '@@VERSION@@' };
+  if (window.CinematicPresentation) run(window.CinematicPresentation);
+  else player();
+})();
+</script>
+</body>
+</html>

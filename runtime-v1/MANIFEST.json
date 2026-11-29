@@ -1,0 +1,66 @@
+{
+ "name": "cinematic-engine",
+ "version": "1.0.0",
+ "three": "r187 (0.187.0), bundled in cinematic-engine.js; external in .mjs",
+ "globals": {
+  "engine": "window.CinematicEngine",
+  "fonts": "window.CinematicFonts",
+  "presentation": "window.CinematicPresentation = function (E) { return config }"
+ },
+ "files": {
+  "engine": {
+   "file": "cinematic-engine.js",
+   "bytes": 861694,
+   "sha256": "d57866a16936fd34add30179fe6c05ed43db8caae1468514e08c7394fe2964c9"
+  },
+  "engineEsm": {
+   "file": "cinematic-engine.mjs",
+   "bytes": 112891,
+   "sha256": "84288fb8850e60de0e0282dce844fb9731b68ff2a30ba07c70b57e116464a00e"
+  },
+  "fonts": {
+   "file": "cinematic-fonts.js",
+   "bytes": 392229,
+   "sha256": "99aee6f34540a57cbb2616ee5f749d99fed215a575bf9a59c40ad05ab35c53d4"
+  },
+  "template": {
+   "file": "artifact-template.html",
+   "bytes": 10806,
+   "sha256": "fea0f03269b15dbfba0171040ae471e59b6ada928bdc1cd253073a3085f8b40c"
+  }
+ },
+ "fontTokens": [
+  "default",
+  "sans",
+  "sansLight",
+  "sansItalic",
+  "sansBold",
+  "sansBlack",
+  "serif",
+  "serifLight",
+  "serifLightItalic",
+  "serifItalic",
+  "serifBold",
+  "serifBlack",
+  "mono",
+  "monoMedium",
+  "arial",
+  "arialBold",
+  "system",
+  "systemCJK",
+  "systemCJKBold"
+ ],
+ "transitions": [
+  "fade",
+  "portal",
+  "portal-in",
+  "portal-out",
+  "fold",
+  "wash",
+  "flaps",
+  "slam",
+  "daybreak",
+  "line",
+  "tear"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "name": "cinematic-engine",
+ "version": "2.0.0",
+ "compatibleWith": "1.0.0 presentations (golden-frame regression)",
+ "three": "r187 (0.187.0), bundled",
+ "built": "build/build.mjs (esbuild 0.25.4) from engine-src/",
+ "globals": {
+  "engine": "window.CinematicEngine",
+  "fonts": "window.CinematicFonts",
+  "kits": "window.CinematicKitDefs",
+  "presentation": "window.CinematicPresentation"
+ },
+ "files": {
+  "engine": {
+   "file": "cinematic-engine.js",
+   "bytes": 877693,
+   "sha256": "5c4e57b5b5f5c56bf6f3996bfc1cf1f56ada12935181939b1a04ee7a767e9123"
+  },
+  "fonts": {
+   "file": "cinematic-fonts.js",
+   "bytes": 392229,
+   "sha256": "99aee6f34540a57cbb2616ee5f749d99fed215a575bf9a59c40ad05ab35c53d4"
+  },
+  "template": {
+   "file": "artifact-template.html",
+   "bytes": 14572,
+   "sha256": "3bc68dea91acc432228cde8f1146e4292305b624b13d9364436e5295dee1b7d3"
+  }
+ }
+}

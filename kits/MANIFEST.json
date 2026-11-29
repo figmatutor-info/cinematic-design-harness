@@ -1,0 +1,41 @@
+{
+ "version": "1.0.0",
+ "note": "Optional kits for engine 2.x. Each file sets window.CinematicKitDefs[name] = function (E) { return api }. Verified by tools/assemble_v2.py.",
+ "kits": {
+  "camera": {
+   "file": "camera.js",
+   "bytes": 4904,
+   "sha256": "5ac035473066e468370ff5b3aa1649e7b2d8e12ed662711b766a968295c6de83"
+  },
+  "dataviz": {
+   "file": "dataviz.js",
+   "bytes": 6430,
+   "sha256": "bac42918f2d61cc8ec81fb94ce85a03ac9011ade290435c0a95a64982d042cff"
+  },
+  "geometry": {
+   "file": "geometry.js",
+   "bytes": 5540,
+   "sha256": "a3408eaf41f9051172c77e85e3d3b13470c8098bcd2b221cdf5a90d20cfcd7db"
+  },
+  "icons": {
+   "file": "icons.js",
+   "bytes": 7030,
+   "sha256": "4faac416b6b7037a653c4356b0f6bb2321c40dffb2b088550717a75b82571a43"
+  },
+  "sound": {
+   "file": "sound.js",
+   "bytes": 3980,
+   "sha256": "70c3549031660a8bfbf6eb9dfb29596f9360f08bcd759bde0d524e2aea7217f5"
+  },
+  "typography": {
+   "file": "typography.js",
+   "bytes": 8431,
+   "sha256": "bb848ad56f51a8e064673e1707115add152e9c993880b5bb724fc3522521f1f9"
+  },
+  "ui": {
+   "file": "ui.js",
+   "bytes": 10306,
+   "sha256": "82746f750c9a4f7716b4cc450e75ffdf1ec8f0d021a1449161916dc99776c034"
+  }
+ }
+}

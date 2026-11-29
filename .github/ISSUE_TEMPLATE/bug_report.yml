@@ -1,0 +1,81 @@
+name: Bug report · 버그 리포트
+description: Something in the Skill, the harness tools or a generated presentation does not work. · Skill, 도구, 결과물이 동작하지 않을 때
+labels: [bug, needs-repro]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do not attach API keys, passwords or personal data.
+        제보해 주셔서 감사합니다. API 키, 비밀번호, 개인정보는 첨부하지 마세요.
+  - type: input
+    id: version
+    attributes:
+      label: Release version · 릴리스 버전
+      description: From the ZIP name or VERSION (e.g. 0.1.0-beta)
+      placeholder: 0.1.0-beta
+    validations:
+      required: true
+  - type: dropdown
+    id: product
+    attributes:
+      label: Where did you run it? · 실행 환경
+      options:
+        - claude.ai (web)
+        - Claude desktop app
+        - Claude Code
+        - Cowork
+        - Claude API (Skills)
+        - Standalone ZIP in a chat
+        - Local machine (scripts only)
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area · 영역
+      options:
+        - Skill install / upload
+        - Skill not triggered / wrong behaviour
+        - Build / assembly (assemble_v2.py, harness.py build)
+        - Look development / QA tools
+        - Video export (MP4, stills)
+        - Korean text / fonts
+        - Visual or audio problem in the generated HTML
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect? · 무엇이 일어났고 무엇을 기대했나요?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce · 재현 절차
+      description: Prompt you sent, commands run, or the stage where it failed. · 보낸 프롬프트, 실행한 명령, 실패한 단계
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Output of tools/env_check.py · env_check.py 출력
+      description: Ask Claude to run `python3 tools/env_check.py` in the session, or run it locally.
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error messages or logs · 오류 메시지·로그
+      render: text
+  - type: textarea
+    id: files
+    attributes:
+      label: Attachments · 첨부
+      description: Screenshot, frame PNG, the generated HTML or a checkpoint ZIP (if you can share it). Browser and GPU if it is a visual problem.

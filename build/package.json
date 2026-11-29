@@ -1,0 +1,13 @@
+{
+ "name": "cinematic-engine-build",
+ "private": true,
+ "version": "2.0.0",
+ "type": "module",
+ "dependencies": {
+  "three": "0.187.0",
+  "esbuild": "0.25.4"
+ },
+ "scripts": {
+  "freeze": "sh freeze.sh 2.0.0-dev"
+ }
+}

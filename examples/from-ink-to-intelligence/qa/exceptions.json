@@ -1,0 +1,7 @@
+{
+ "_doc": "frame-name substring -> {flag: reason}; intentional departures from the QA guides, with the reason",
+ "punch_0": {"center_dark": "standby: a single text cursor on black is the hook; the dark frame is the design", "too_dark": "same", "crush": "same"},
+ "punch_1_mid": {"center_dark": "the cursor is still small and flat mid-zoom; black void by design", "too_dark": "same", "crush": "same"},
+ "punch_1_end": {"crush": "studio macro on a black void (art direction: strip-lit steel)", "blackout": "hero frame: subject fully visible; darker than the copper neighbours by design, not a lighting failure"},
+ "punch_2": {"crush": "black studio around the strike", "center_dark": "the dark steel shank occupies the centre at the moment of impact", "blackout": "relative to the bright copper close-up; subject visible"}
+}

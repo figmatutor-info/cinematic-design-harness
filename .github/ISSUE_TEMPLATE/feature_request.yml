@@ -1,0 +1,42 @@
+name: Feature request · 기능 요청
+description: Suggest a capability, kit, workflow or documentation improvement. · 기능, 키트, 작업 방식, 문서 개선 제안
+labels: [enhancement]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What do you want to make? · 무엇을 만들고 싶나요?
+      description: The scene, effect or workflow, ideally with a reference to its qualities (not a copy). · 만들고 싶은 장면, 효과, 작업 흐름
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: What stops you today? · 지금은 무엇이 막고 있나요?
+    validations:
+      required: true
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Which layer would it change? · 어느 층을 바꾸는 제안인가요?
+      options:
+        - Skill instructions / work modes
+        - Playbook (method)
+        - Kits (optional modules)
+        - Tools (build, QA, export)
+        - Engine (requires a new engine version)
+        - Documentation / examples
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution or alternatives · 제안하는 해결책·대안
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks · 확인
+      options:
+        - label: I searched existing issues. · 기존 이슈를 검색했습니다.
+        - label: Any reference material I attach may be shared publicly. · 첨부한 자료는 공개되어도 됩니다.

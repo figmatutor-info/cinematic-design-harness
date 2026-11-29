@@ -1,0 +1,29 @@
+# release output
+dist/
+# harness runtime state and logs
+.jobs/
+checkpoints/
+*.log
+*.out
+*.wav
+__pycache__/
+*.pyc
+# engine build dependencies (maintainers)
+build/node_modules/
+node_modules/
+# generated test artefacts
+tests/golden/
+tests/*-v1.html
+tests/*v1content-v2engine.html
+tests/features/*.html
+tests/features/*.json
+tests/features/frames*/
+tests/kits/*.html
+tests/kits/*.json
+tests/kits/frames*/
+tests/backnav_kits*/
+tests/doccheck.json
+# user projects created inside the repo by mistake
+projects/
+cdh-projects/
+.DS_Store
